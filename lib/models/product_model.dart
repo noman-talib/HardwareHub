@@ -1,14 +1,6 @@
 import 'package:uuid/uuid.dart';
 
 class Product {
-  final String id;
-  final String name;
-  final String category;
-  final double price;
-  final int quantity;
-  final int minQuantity;
-  final String unit;
-
   Product({
     String? id,
     required this.name,
@@ -18,6 +10,25 @@ class Product {
     required this.minQuantity,
     required this.unit,
   }) : id = id ?? const Uuid().v4();
+
+  /// Create Product from JSON
+  factory Product.fromJson(Map<String, dynamic> json) => Product(
+        id: json['id'] as String,
+        name: json['name'] as String,
+        category: json['category'] as String,
+        price: (json['price'] as num).toDouble(),
+        quantity: json['quantity'] as int,
+        minQuantity: json['minQuantity'] as int,
+        unit: json['unit'] as String,
+      );
+
+  final String id;
+  final String name;
+  final String category;
+  final double price;
+  final int quantity;
+  final int minQuantity;
+  final String unit;
 
   /// Check if product is in red zone (quantity <= minQuantity)
   bool get isRedZone => quantity <= minQuantity;
@@ -35,43 +46,26 @@ class Product {
     int? quantity,
     int? minQuantity,
     String? unit,
-  }) {
-    return Product(
-      id: id ?? this.id,
-      name: name ?? this.name,
-      category: category ?? this.category,
-      price: price ?? this.price,
-      quantity: quantity ?? this.quantity,
-      minQuantity: minQuantity ?? this.minQuantity,
-      unit: unit ?? this.unit,
-    );
-  }
+  }) => Product(
+        id: id ?? this.id,
+        name: name ?? this.name,
+        category: category ?? this.category,
+        price: price ?? this.price,
+        quantity: quantity ?? this.quantity,
+        minQuantity: minQuantity ?? this.minQuantity,
+        unit: unit ?? this.unit,
+      );
 
   /// Convert Product to JSON for local storage
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-      'category': category,
-      'price': price,
-      'quantity': quantity,
-      'minQuantity': minQuantity,
-      'unit': unit,
-    };
-  }
-
-  /// Create Product from JSON
-  factory Product.fromJson(Map<String, dynamic> json) {
-    return Product(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      category: json['category'] as String,
-      price: (json['price'] as num).toDouble(),
-      quantity: json['quantity'] as int,
-      minQuantity: json['minQuantity'] as int,
-      unit: json['unit'] as String,
-    );
-  }
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'name': name,
+        'category': category,
+        'price': price,
+        'quantity': quantity,
+        'minQuantity': minQuantity,
+        'unit': unit,
+      };
 
   @override
   String toString() =>

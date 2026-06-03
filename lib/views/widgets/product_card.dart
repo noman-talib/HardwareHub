@@ -4,21 +4,21 @@ import '../../controllers/product_controller.dart';
 import '../../models/product_model.dart';
 
 class ProductCard extends StatelessWidget {
-  final Product product;
-  final VoidCallback onEdit;
-
   const ProductCard({
-    Key? key,
+    super.key,
     required this.product,
     required this.onEdit,
-  }) : super(key: key);
+  });
+
+  final Product product;
+  final VoidCallback onEdit;
 
   @override
   Widget build(BuildContext context) {
     final controller = context.read<ProductController>();
 
     return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       elevation: product.isRedZone ? 4 : 2,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
@@ -32,7 +32,7 @@ class ProductCard extends StatelessWidget {
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(12.0),
+        padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -235,11 +235,9 @@ class ProductCard extends StatelessWidget {
   }
 
   void _showDeleteConfirmDialog(
-      BuildContext context, ProductController controller) {
-    showDialog(
+      BuildContext context, ProductController controller) => showDialog(
       context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
+      builder: (BuildContext context) => AlertDialog(
           title: const Text('Delete Product'),
           content: Text('Are you sure you want to delete "${product.name}"?'),
           actions: [
@@ -258,8 +256,6 @@ class ProductCard extends StatelessWidget {
               ),
             ),
           ],
-        );
-      },
-    );
-  }
+        ),
+      );
 }

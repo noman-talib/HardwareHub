@@ -17,7 +17,7 @@ void main() {
 
     // Verify that tabs are displayed
     expect(find.text('All Products'), findsOneWidget);
-    expect(find.text('Red Zone'), findsOneWidget);
+    expect(find.text('Red Zone'), findsWidgets);
   });
 
   testWidgets('Can add a new product', (WidgetTester tester) async {

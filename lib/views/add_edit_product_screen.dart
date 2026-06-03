@@ -4,9 +4,9 @@ import '../controllers/product_controller.dart';
 import '../models/product_model.dart';
 
 class AddEditProductScreen extends StatefulWidget {
-  final Product? product;
+  const AddEditProductScreen({super.key, this.product});
 
-  const AddEditProductScreen({Key? key, this.product}) : super(key: key);
+  final Product? product;
 
   @override
   State<AddEditProductScreen> createState() => _AddEditProductScreenState();
@@ -110,7 +110,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
         elevation: 0,
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20.0),
+        padding: const EdgeInsets.all(20),
         child: Form(
           key: _formKey,
           child: Column(
@@ -132,7 +132,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
 
               // Category Dropdown
               DropdownButtonFormField<String>(
-                value: selectedCategory,
+                initialValue: selectedCategory,
                 decoration: InputDecoration(
                   labelText: 'Category',
                   border: OutlineInputBorder(
@@ -224,7 +224,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
 
               // Unit Dropdown
               DropdownButtonFormField<String>(
-                value: selectedUnit,
+                initialValue: selectedUnit,
                 decoration: InputDecoration(
                   labelText: 'Unit',
                   border: OutlineInputBorder(
@@ -288,8 +288,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
     required String hint,
     TextInputType keyboardType = TextInputType.text,
     String? Function(String?)? validator,
-  }) {
-    return TextFormField(
+  }) => TextFormField(
       controller: controller,
       decoration: InputDecoration(
         labelText: label,
@@ -305,5 +304,4 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
       keyboardType: keyboardType,
       validator: validator,
     );
-  }
 }

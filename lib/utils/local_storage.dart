@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/product_model.dart';
 
@@ -20,7 +21,7 @@ class LocalStorage {
           .map((item) => Product.fromJson(item as Map<String, dynamic>))
           .toList();
     } catch (e) {
-      print('Error loading products: $e');
+      debugPrint('Error loading products: $e');
       return [];
     }
   }
@@ -33,7 +34,7 @@ class LocalStorage {
       final jsonString = jsonEncode(jsonList);
       return await prefs.setString(_productsKey, jsonString);
     } catch (e) {
-      print('Error saving products: $e');
+      debugPrint('Error saving products: $e');
       return false;
     }
   }
@@ -44,7 +45,7 @@ class LocalStorage {
       final prefs = await SharedPreferences.getInstance();
       return await prefs.remove(_productsKey);
     } catch (e) {
-      print('Error clearing products: $e');
+      debugPrint('Error clearing products: $e');
       return false;
     }
   }

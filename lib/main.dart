@@ -8,11 +8,10 @@ void main() {
 }
 
 class HardwareShopApp extends StatelessWidget {
-  const HardwareShopApp({Key? key}) : super(key: key);
+  const HardwareShopApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
+  Widget build(BuildContext context) => ChangeNotifierProvider(
       create: (_) => ProductController(),
       child: MaterialApp(
         title: 'Hardware Shop',
@@ -85,5 +84,4 @@ class HardwareShopApp extends StatelessWidget {
         home: const HomeScreen(),
       ),
     );
-  }
 }

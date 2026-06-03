@@ -20,7 +20,7 @@ class ProductController extends ChangeNotifier {
 
   /// Get total inventory value (sum of price * quantity)
   double get totalInventoryValue =>
-      _products.fold(0.0, (sum, p) => sum + (p.price * p.quantity));
+      _products.fold(0, (sum, p) => sum + (p.price * p.quantity));
 
   /// Load products from local storage on app start
   Future<void> loadProducts() async {
@@ -35,28 +35,28 @@ class ProductController extends ChangeNotifier {
     if (loadedProducts.isEmpty) {
       _products = [
         Product(
-          name: "3 inch Nails",
-          category: "Fasteners",
-          price: 120.0,
+          name: '3 inch Nails',
+          category: 'Fasteners',
+          price: 120,
           quantity: 45,
           minQuantity: 20,
-          unit: "kg",
+          unit: 'kg',
         ),
         Product(
-          name: "Electrical Wire 2.5mm",
-          category: "Electrical",
-          price: 850.0,
+          name: 'Electrical Wire 2.5mm',
+          category: 'Electrical',
+          price: 850,
           quantity: 4,
           minQuantity: 10,
-          unit: "meter",
+          unit: 'meter',
         ),
         Product(
-          name: "PVC Pipe 1 inch",
-          category: "Plumbing",
-          price: 300.0,
+          name: 'PVC Pipe 1 inch',
+          category: 'Plumbing',
+          price: 300,
           quantity: 3,
           minQuantity: 15,
-          unit: "pcs",
+          unit: 'pcs',
         ),
       ];
 

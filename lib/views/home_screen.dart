@@ -7,7 +7,7 @@ import 'widgets/product_card.dart';
 import 'widgets/stats_bar.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({Key? key}) : super(key: key);
+  const HomeScreen({super.key});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -38,8 +38,7 @@ class _HomeScreenState extends State<HomeScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
+  Widget build(BuildContext context) => Scaffold(
       appBar: AppBar(
         title: const Text('Hardware Shop'),
         centerTitle: false,
@@ -59,7 +58,7 @@ class _HomeScreenState extends State<HomeScreen>
 
           // Search Bar
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: TextField(
               controller: _searchController,
               decoration: InputDecoration(
@@ -132,10 +131,8 @@ class _HomeScreenState extends State<HomeScreen>
         label: const Text('Add Product'),
       ),
     );
-  }
 
-  Widget _buildProductList(BuildContext context, bool redZoneOnly) {
-    return Consumer<ProductController>(
+  Widget _buildProductList(BuildContext context, bool redZoneOnly) => Consumer<ProductController>(
       builder: (context, controller, _) {
         List<Product> products;
 
@@ -201,13 +198,10 @@ class _HomeScreenState extends State<HomeScreen>
         );
       },
     );
-  }
 
-  void _showAppInfoDialog() {
-    showDialog(
+  void _showAppInfoDialog() => showDialog(
       context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
+      builder: (BuildContext context) => AlertDialog(
           title: const Text('Hardware Shop Inventory'),
           content: const SingleChildScrollView(
             child: ListBody(
@@ -240,8 +234,6 @@ class _HomeScreenState extends State<HomeScreen>
               child: const Text('Close'),
             ),
           ],
-        );
-      },
-    );
-  }
+        ),
+      );
 }
